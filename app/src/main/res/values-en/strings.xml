@@ -6,4 +6,13 @@
     <string name="false_button">No</string>
     <string name="correct_toast">Correct!</string>
     <string name="incorrect_toast">Incorrect!</string>
+
+    <string name="question_2">Android is developed by Microsoft</string>
+    <string name="question_3">First version of Android was released in 2008</string>
+    <string name="question_4">Android apps are written in Java/Kotlin</string>
+    <string name="question_5">Android uses FAT32 file system</string>
+
+    <string name="prev_button_description">Prev Q</string>
+    <string name="next_button_description">Next Q</string>
+
 </resources>

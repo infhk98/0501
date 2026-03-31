@@ -6,45 +6,66 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
         android:background="@color/background_light">
-
         <TextView
+            android:id="@+id/question_text_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:padding="@dimen/padding_large"
             android:text="@string/question_text"
+            android:textSize="24sp"
             android:textColor="@color/purple_500"
-            android:textSize="@dimen/text_size_title" />
+            android:padding="24dp"
+            android:gravity="center"/>
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <Button
-            android:id="@+id/true_button"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/true_button"
-            android:textSize="@dimen/text_size_button"
-            android:backgroundTint="@color/purple_700"
-            android:textColor="@color/white"
-            android:layout_margin="@dimen/margin_medium"/>
-        <Button
-            android:id="@+id/false_button"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+            <ImageButton
+                android:id="@+id/prev_button"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrow_left"
+                android:contentDescription="@string/prev_button_description"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_margin="8dp"/>
+            <ImageButton
+                android:id="@+id/next_button"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:src="@drawable/arrow_right"
+                android:contentDescription="@string/next_button_description"
+                android:background="?android:attr/selectableItemBackground"
+                android:layout_margin="8dp"/>
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/false_button"
-            android:backgroundTint="@color/purple_700"
-            android:textColor="@color/white"
-            android:textSize="@dimen/text_size_button"
-            android:layout_margin="@dimen/margin_medium"/>
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/true_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/true_button"
+                android:textSize="18sp"
+                android:layout_margin="8dp"/>
+            <Button
+                android:id="@+id/false_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/false_button"
+                android:textSize="18sp"
+                android:layout_margin="8dp"/>
+        </LinearLayout>
+
     </LinearLayout>
-</LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
