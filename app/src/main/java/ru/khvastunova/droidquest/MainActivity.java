@@ -1,6 +1,7 @@
 package ru.khvastunova.droidquest;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -8,16 +9,17 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
+    private static final String TAG = "QuestActivity";
+    private static final String KEY_INDEX = "index";
     private Button mTrueButton;
     private Button mFalseButton;
-
     private ImageButton mNextButton;
     private ImageButton mPrevButton;
     private TextView mQuestionTextView;
@@ -27,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Log.d(TAG, "onCreate(Bundle) вызван");
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -35,12 +38,18 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+
         mQuestionBank = new Question[] {
                 new Question(R.string.question_text, true),
                 new Question(R.string.question_2, false),
                 new Question(R.string.question_3, true),
                 new Question(R.string.question_4, true),
-                new Question(R.string.question_5, false)
+                new Question(R.string.question_5, false),
+                new Question(R.string.question_6, true),
+                new Question(R.string.question_7, true),
+                new Question(R.string.question_8, true),
+                new Question(R.string.question_9, true),
+                new Question(R.string.question_10, true)
         };
 
         mTrueButton = findViewById(R.id.true_button);
@@ -49,6 +58,11 @@ public class MainActivity extends AppCompatActivity {
 
         mNextButton = findViewById(R.id.next_button);
         mPrevButton = findViewById(R.id.prev_button);
+
+        if (savedInstanceState != null) {
+            mCurrentIndex = savedInstanceState.getInt(KEY_INDEX, 0);
+            Log.d(TAG, "Восстановлен индекс: " + mCurrentIndex);
+        }
 
         mTrueButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -110,6 +124,37 @@ public class MainActivity extends AppCompatActivity {
         Toast.makeText(this, messageResId, Toast.LENGTH_SHORT).show();
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart() вызван");
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume() вызван");
+    }
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause() вызван");
+    }
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop() вызван");
+    }
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy() вызван");
+    }
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        Log.d(TAG, "onSaveInstanceState() вызван");
+        outState.putInt(KEY_INDEX, mCurrentIndex);
+    }
 
 }
 
