@@ -20,4 +20,9 @@
     <string name="prev_button_description">Prev Q</string>
     <string name="next_button_description">Next Q</string>
 
+    <string name="warning_text">Are you sure you want to cheat?</string>
+    <string name="show_answer_button">Show Answer</string>
+    <string name="deceit_button">Cheat!</string>
+    <string name="judgment_toast">Cheating is not allowed.</string>
+
 </resources>

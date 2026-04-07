@@ -19,4 +19,10 @@
     <string name="prev_button_description">Предыдущий вопрос</string>
     <string name="next_button_description">Следующий вопрос</string>
 
+    <string name="warning_text">Вы уверены, что хотите подсмотреть ответ?</string>
+    <string name="show_answer_button">Показать ответ</string>
+    <string name="deceit_button">Обмануть!</string>
+    <string name="judgment_toast">Обманывать нельзя.</string>
+
+
 </resources>
