@@ -20,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int REQUEST_CODE_DECEIT = 0;
     private static final String TAG = "QuestActivity";
     private static final String KEY_INDEX = "index";
+    private static final String KEY_CHEATED_QUESTIONS = "cheated_questions";
     private Button mTrueButton;
     private Button mFalseButton;
     private ImageButton mNextButton;
@@ -28,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private TextView mQuestionTextView;
     private Question[] mQuestionBank;
     private int mCurrentIndex = 0;
-    private boolean mIsDeceiver;
+    private boolean[] mCheatedQuestions;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -55,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
                 new Question(R.string.question_9, true),
                 new Question(R.string.question_10, true)
         };
+        mCheatedQuestions = new boolean[mQuestionBank.length];
 
         mTrueButton = findViewById(R.id.true_button);
         mFalseButton = findViewById(R.id.false_button);
@@ -66,6 +68,10 @@ public class MainActivity extends AppCompatActivity {
         mDeceitButton = findViewById(R.id.deceit_button);
 
         if (savedInstanceState != null) {
+            boolean[] savedCheated = savedInstanceState.getBooleanArray(KEY_CHEATED_QUESTIONS);
+            if(savedCheated != null) {
+                mCheatedQuestions = savedCheated;
+            }
             mCurrentIndex = savedInstanceState.getInt(KEY_INDEX, 0);
             Log.d(TAG, "Восстановлен индекс: " + mCurrentIndex);
         }
@@ -88,7 +94,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 mCurrentIndex = (mCurrentIndex + 1) % mQuestionBank.length;
-                mIsDeceiver = false;
+//                mIsDeceiver = false;
                 updateQuestion();
             }
         });
@@ -98,7 +104,7 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 mCurrentIndex = (mCurrentIndex - 1 + mQuestionBank.length) %
                         mQuestionBank.length;
-                mIsDeceiver = false;
+//                mIsDeceiver = false;
                 updateQuestion();
             }
         });
@@ -133,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
 
         int messageResId;
 
-        if (mIsDeceiver) {
+        if (mCheatedQuestions[mCurrentIndex]) {
             messageResId = R.string.judgment_toast;
         } else {
             if (userPressedTrue == answerIsTrue) {
@@ -176,6 +182,7 @@ public class MainActivity extends AppCompatActivity {
         super.onSaveInstanceState(outState);
         Log.d(TAG, "onSaveInstanceState() вызван");
         outState.putInt(KEY_INDEX, mCurrentIndex);
+        outState.putBooleanArray(KEY_CHEATED_QUESTIONS, mCheatedQuestions);
     }
 
     @Override
@@ -188,7 +195,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (requestCode == REQUEST_CODE_DECEIT) {
             if (data != null) {
-                mIsDeceiver = DeceitActivity.wasAnswerShown(data);
+                mCheatedQuestions[mCurrentIndex] = DeceitActivity.wasAnswerShown(data);
             }
         }
     }
