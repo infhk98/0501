@@ -1,5 +1,7 @@
 package ru.khvastunova.bookdepository;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -7,14 +9,17 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -25,6 +30,9 @@ public class BookFragment extends Fragment {
     private Book mBook;
     private EditText mTitleField;
     private CheckBox mReadedCheckBox;
+    private Button mDateButton;
+    private static final String DIALOG_DATE = "DialogDate";
+    private static final int REQUEST_DATE = 0;
 
     public static BookFragment newInstance(UUID bookId) {
         Bundle args = new Bundle();
@@ -63,11 +71,20 @@ public class BookFragment extends Fragment {
             @Override
             public void afterTextChanged(Editable s) {}
         });
-        TextView dateTextView = v.findViewById(R.id.book_date);
-        if (dateTextView != null) {
-            SimpleDateFormat sdf= new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
-            dateTextView.setText(sdf.format(mBook.getDate()));
-        }
+
+        mDateButton = v.findViewById(R.id.book_date);
+        updateDate();
+
+        mDateButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FragmentManager manager = getFragmentManager();
+                DatePickerFragment dialog = DatePickerFragment
+                        .newInstance(mBook.getDate());
+                dialog.setTargetFragment(BookFragment.this, REQUEST_DATE);
+                dialog.show(manager, DIALOG_DATE);
+            }
+        });
 
         mReadedCheckBox = v.findViewById(R.id.book_readed);
         mReadedCheckBox.setChecked(mBook.isReaded());
@@ -81,6 +98,7 @@ public class BookFragment extends Fragment {
 
         return v;
     }
+
     @Override
     public void onStart() {
         super.onStart();
@@ -118,5 +136,27 @@ public class BookFragment extends Fragment {
     public void onDetach() {
         super.onDetach();
         Log.d(TAG, "onDetach() вызван");
+    }
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (resultCode != Activity.RESULT_OK || data == null) {
+            return;
+        }
+
+        if (requestCode == REQUEST_DATE) {
+            Date date = (Date) data
+                    .getSerializableExtra(DatePickerFragment.EXTRA_DATE);
+            if (date != null) {
+                mBook.setDate(date);
+                updateDate();
+            }
+        }
+    }
+
+    private void updateDate() {
+        if (mDateButton != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+            mDateButton.setText(sdf.format(mBook.getDate()));
+        }
     }
 }

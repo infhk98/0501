@@ -24,13 +24,13 @@
         android:text="Дата добавления:"
         android:textSize="14sp"
         android:textColor="@android:color/darker_gray"/>
-    <TextView
+    <Button
         android:id="@+id/book_date"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:textSize="16sp"
         android:layout_marginBottom="16dp"
-        tools:text="01.01.2024"/>
+        tools:text="01.01.2024" />
     <CheckBox
         android:id="@+id/book_readed"
         android:layout_width="wrap_content"
