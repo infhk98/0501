@@ -22,7 +22,7 @@
         </activity>
 
         <activity
-            android:name=".BookActivity"
+            android:name=".BookPagerActivity"
             android:exported="false" />
     </application>
 
