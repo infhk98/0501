@@ -5,12 +5,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:padding="16dp">
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Название книги:"
         android:textSize="14sp"
         android:textColor="@android:color/darker_gray"/>
+
     <EditText
         android:id="@+id/book_title"
         android:layout_width="match_parent"
@@ -18,12 +20,14 @@
         android:hint="Введите название книги"
         android:textSize="18sp"
         android:layout_marginBottom="16dp"/>
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Дата добавления:"
+        android:text="Дата начала прочтения:"
         android:textSize="14sp"
         android:textColor="@android:color/darker_gray"/>
+
     <Button
         android:id="@+id/book_date"
         android:layout_width="match_parent"
@@ -31,10 +35,27 @@
         android:textSize="16sp"
         android:layout_marginBottom="16dp"
         tools:text="01.01.2024" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Время начала прочтения:"
+        android:textSize="14sp"
+        android:textColor="@android:color/darker_gray"/>
+
+    <Button
+        android:id="@+id/book_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:layout_marginBottom="16dp"
+        tools:text="14:30" />
+
     <CheckBox
         android:id="@+id/book_readed"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Прочитана"
         android:textSize="16sp"/>
+
 </LinearLayout>

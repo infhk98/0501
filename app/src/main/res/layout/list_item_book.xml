@@ -24,7 +24,7 @@
         tools:text="Название книги" />
 
     <TextView
-        android:id="@+id/list_item_book_date_text_view"
+        android:id="@+id/list_item_book_datetime_text_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_toLeftOf="@id/list_item_book_readed_check_box"

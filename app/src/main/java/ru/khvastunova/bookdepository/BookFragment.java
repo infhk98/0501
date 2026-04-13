@@ -25,14 +25,18 @@ import java.util.UUID;
 
 public class BookFragment extends Fragment {
 
+
     private static final String TAG = "BookFragment";
     private static final String ARG_BOOK_ID = "book_id";
+    private static final String DIALOG_DATE = "DialogDate";
+    private static final String DIALOG_TIME = "DialogTime";
+    private static final int REQUEST_DATE = 0;
+    private static final int REQUEST_TIME = 1;
     private Book mBook;
     private EditText mTitleField;
     private CheckBox mReadedCheckBox;
     private Button mDateButton;
-    private static final String DIALOG_DATE = "DialogDate";
-    private static final int REQUEST_DATE = 0;
+    private Button mTimeButton;
 
     public static BookFragment newInstance(UUID bookId) {
         Bundle args = new Bundle();
@@ -83,6 +87,19 @@ public class BookFragment extends Fragment {
                         .newInstance(mBook.getDate());
                 dialog.setTargetFragment(BookFragment.this, REQUEST_DATE);
                 dialog.show(manager, DIALOG_DATE);
+            }
+        });
+
+        mTimeButton = v.findViewById(R.id.book_time);
+        updateTime();
+        mTimeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                FragmentManager manager = getFragmentManager();
+                TimePickerFragment dialog = TimePickerFragment
+                        .newInstance(mBook.getTime());  // Нужно добавить поле time в модель Book
+                dialog.setTargetFragment(BookFragment.this, REQUEST_TIME);
+                dialog.show(manager, DIALOG_TIME);
             }
         });
 
@@ -137,6 +154,7 @@ public class BookFragment extends Fragment {
         super.onDetach();
         Log.d(TAG, "onDetach() вызван");
     }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (resultCode != Activity.RESULT_OK || data == null) {
@@ -150,6 +168,13 @@ public class BookFragment extends Fragment {
                 mBook.setDate(date);
                 updateDate();
             }
+        } else if (requestCode == REQUEST_TIME) {
+            Date time = (Date) data
+                    .getSerializableExtra(TimePickerFragment.EXTRA_TIME);
+            if (time != null) {
+                mBook.setTime(time);
+                updateTime();
+            }
         }
     }
 
@@ -157,6 +182,13 @@ public class BookFragment extends Fragment {
         if (mDateButton != null) {
             SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
             mDateButton.setText(sdf.format(mBook.getDate()));
+        }
+    }
+
+    private void updateTime() {
+        if (mTimeButton != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
+            mTimeButton.setText(sdf.format(mBook.getTime()));
         }
     }
 }

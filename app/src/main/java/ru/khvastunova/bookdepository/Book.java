@@ -7,10 +7,12 @@ public class Book {
     private UUID mId;
     private String mTitle;
     private Date mDate;
+    private Date mTime;
     private boolean mReaded;
     public Book() {
         mId = UUID.randomUUID();
         mDate = new Date();
+        mTime = new Date();
     }
     public UUID getId() {
         return mId;
@@ -26,6 +28,12 @@ public class Book {
     }
     public void setDate(Date date) {
         mDate = date;
+    }
+    public Date getTime() {
+        return mTime;
+    }
+    public void setTime(Date time) {
+        mTime = time;
     }
     public boolean isReaded() {
         return mReaded;
