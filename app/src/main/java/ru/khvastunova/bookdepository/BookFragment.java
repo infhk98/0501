@@ -7,6 +7,9 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -18,6 +21,7 @@ import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
+import java.sql.Time;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -30,6 +34,7 @@ public class BookFragment extends Fragment {
     private static final String ARG_BOOK_ID = "book_id";
     private static final String DIALOG_DATE = "DialogDate";
     private static final String DIALOG_TIME = "DialogTime";
+    private static final String DIALOG_DELETE = "DialogDelete";
     private static final int REQUEST_DATE = 0;
     private static final int REQUEST_TIME = 1;
     private Book mBook;
@@ -54,6 +59,7 @@ public class BookFragment extends Fragment {
 
         UUID bookId = (UUID) getArguments().getSerializable(ARG_BOOK_ID);
         mBook = BookLab.get(getActivity()).getBook(bookId);
+        setHasOptionsMenu(true);
     }
 
     @Override
@@ -117,6 +123,25 @@ public class BookFragment extends Fragment {
     }
 
     @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        super.onCreateOptionsMenu(menu, inflater);
+        inflater.inflate(R.menu.fragment_book, menu);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.menu_item_delete_book) {
+            BookLab.get(getActivity()).deleteBook(mBook);
+            getActivity().finish();
+            return true;
+        } else {
+            return super.onOptionsItemSelected(item);
+        }
+    }
+
+    @Override
     public void onStart() {
         super.onStart();
         Log.d(TAG, "onStart() вызван");
@@ -130,6 +155,7 @@ public class BookFragment extends Fragment {
     public void onPause() {
         super.onPause();
         Log.d(TAG, "onPause() вызван");
+        BookLab.get(getActivity()).updateBook(mBook);
     }
     @Override
     public void onStop() {

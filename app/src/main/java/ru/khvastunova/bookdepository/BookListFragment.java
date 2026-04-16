@@ -28,6 +28,7 @@ public class BookListFragment extends Fragment {
     private RecyclerView mBookRecyclerView;
     private BookAdapter mAdapter;
     private boolean mSubtitleVisible = false;
+    private TextView mEmptyListView;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -74,6 +75,8 @@ public class BookListFragment extends Fragment {
         mBookRecyclerView = view.findViewById(R.id.book_recycler_view);
         mBookRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
 
+        mEmptyListView = view.findViewById(R.id.empty_list_message);
+
         updateUI();
 
         return view;
@@ -88,6 +91,15 @@ public class BookListFragment extends Fragment {
             mAdapter.setBooks(books);
             mAdapter.notifyDataSetChanged();
         }
+
+        if (books.size() == 0) {
+            mEmptyListView.setVisibility(View.VISIBLE);
+            mBookRecyclerView.setVisibility(View.GONE);
+        } else {
+            mEmptyListView.setVisibility(View.GONE);
+            mBookRecyclerView.setVisibility(View.VISIBLE);
+        }
+
         updateSubtitle();
     }
 
@@ -110,9 +122,13 @@ public class BookListFragment extends Fragment {
             mBook = book;
             mTitleTextView.setText(mBook.getTitle());
 
-            SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy • HH:mm", Locale.getDefault());
-            mDateTimeTextView.setText("Дата начала: " + dateFormat.format(mBook.getDate()));
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
+            String dateText = dateFormat.format(mBook.getDate());
 
+            SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
+            String timeText = timeFormat.format(mBook.getTime());
+
+            mDateTimeTextView.setText("Дата начала: " + dateText + " • " + timeText);
             mReadedCheckBox.setChecked(mBook.isReaded());
         }
 
@@ -160,7 +176,8 @@ public class BookListFragment extends Fragment {
     private void updateSubtitle() {
         BookLab bookLab = BookLab.get(getActivity());
         int bookCount = bookLab.getBooks().size();
-        String subtitle = getString(R.string.subtitle_format, bookCount);
+        String subtitle = getResources()
+                .getQuantityString(R.plurals.subtitle_plural, bookCount, bookCount);
         if (!mSubtitleVisible) {
             subtitle = null;
         }

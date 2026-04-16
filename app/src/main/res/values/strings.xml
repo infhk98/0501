@@ -8,4 +8,13 @@
     <string name="show_subtitle">Показать подзаголовок</string>
     <string name="hide_subtitle">Скрыть подзаголовок</string>
     <string name="subtitle_format">%1$d книг</string>
+    <string name="delete_book">Удалить книгу</string>
+    <string name="empty_list_message">Список пуст.\nНажмите +, чтобы добавить книгу</string>
+
+    <plurals name="subtitle_plural">
+        <item quantity="one">%1$d книга</item>
+        <item quantity="few">%1$d книги</item>
+        <item quantity="many">%1$d книг</item>
+        <item quantity="other">%1$d книг</item>
+    </plurals>
 </resources>

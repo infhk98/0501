@@ -17,7 +17,7 @@ import java.util.GregorianCalendar;
 import androidx.fragment.app.DialogFragment;
 
 public class DatePickerFragment extends DialogFragment {
-    private static final String ARG_DATE = "date";
+    static final String ARG_DATE = "date";
     public static final String EXTRA_DATE = "ru.khvastunova.bookdepository.date";
     private DatePicker mDatePicker;
 
@@ -65,8 +65,16 @@ public class DatePickerFragment extends DialogFragment {
                             int year = mDatePicker.getYear();
                             int month = mDatePicker.getMonth();
                             int day = mDatePicker.getDayOfMonth();
-                            Date date = new GregorianCalendar(year, month, day)
-                                    .getTime();
+
+                            Date originalDate = (Date) getArguments().getSerializable(ARG_DATE);
+                            Calendar calendar = Calendar.getInstance();
+                            calendar.setTime(originalDate);
+
+                            calendar.set(Calendar.YEAR, year);
+                            calendar.set(Calendar.MONTH, month);
+                            calendar.set(Calendar.DAY_OF_MONTH, day);
+
+                            Date date = calendar.getTime();
                             sendResult(Activity.RESULT_OK, date);
                         }
                 })
@@ -74,39 +82,4 @@ public class DatePickerFragment extends DialogFragment {
 
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

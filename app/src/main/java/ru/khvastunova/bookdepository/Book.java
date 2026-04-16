@@ -1,5 +1,6 @@
 package ru.khvastunova.bookdepository;
 
+import java.sql.Time;
 import java.util.Date;
 import java.util.UUID;
 
@@ -10,9 +11,13 @@ public class Book {
     private Date mTime;
     private boolean mReaded;
     public Book() {
-        mId = UUID.randomUUID();
+        this(UUID.randomUUID());
+    }
+    public Book(UUID id) {
+        mId = id;
         mDate = new Date();
         mTime = new Date();
+        mTitle = "";
     }
     public UUID getId() {
         return mId;

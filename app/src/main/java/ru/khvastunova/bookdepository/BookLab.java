@@ -1,42 +1,110 @@
 package ru.khvastunova.bookdepository;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
+import ru.khvastunova.bookdepository.database.BookBaseHelper;
+import ru.khvastunova.bookdepository.database.BookCursorWrapper;
+import ru.khvastunova.bookdepository.database.BookDbSchema.BookTable;
+
 public class BookLab {
     private static BookLab sBookLab;
-    private List<Book> mBooks;
-    private BookLab(Context context) {
-        mBooks = new ArrayList<>();
+    private Context mContext;
+    private SQLiteDatabase mDatabase;
 
-        for (int i = 0; i < 100; i++) {
-            Book book = new Book();
-            book.setTitle("Книга " + i);
-            book.setReaded(i % 2 == 0);
-            mBooks. add(book);
-        }
-    }
     public static BookLab get(Context context) {
         if (sBookLab == null) {
             sBookLab = new BookLab(context);
         }
         return sBookLab;
     }
-    public List<Book> getBooks() {
-        return mBooks;
+    private BookLab(Context context) {
+        mContext = context.getApplicationContext();
+        mDatabase = new BookBaseHelper(mContext).getWritableDatabase();
     }
-    public Book getBook(UUID id) {
-        for (Book book : mBooks) {
-            if (book.getId().equals(id)) {
-                return book;
-            }
-        }
-        return null;
+    public void addBook(Book book) {
+        ContentValues values = getContentValues(book);
+        mDatabase.insert(BookTable.NAME, null, values);
     }
 
-    public void addBook(Book book) {
-        mBooks.add(book);
+    public void updateBook(Book book) {
+        String uuidString = book.getId().toString();
+        ContentValues values = getContentValues(book);
+        mDatabase.update(
+                BookTable.NAME,
+                values,
+                BookTable.Cols.UUID + "=?",
+                new String[]{uuidString}
+        );
+    }
+
+    public void deleteBook(Book book) {
+        String uuidString = book.getId().toString();
+        mDatabase.delete(
+                BookTable.NAME,
+                BookTable.Cols.UUID + "=?",
+                new String[]{uuidString}
+        );
+    }
+
+    public List<Book> getBooks() {
+        List<Book> books = new ArrayList<>();
+        // Сортировка: новые книги сверху (по дате убывание)
+        BookCursorWrapper cursor = queryBooks(null, null, BookTable.Cols.DATE + " DESC");
+        try {
+            cursor.moveToFirst();
+            while (!cursor.isAfterLast()) {
+                books.add(cursor.getBook());
+                cursor.moveToNext();
+            }
+        } finally {
+            cursor.close();
+        }
+        return books;
+    }
+
+    public Book getBook(UUID id) {
+        try (BookCursorWrapper cursor = queryBooks(
+                BookTable.Cols.UUID + "=?",
+                new String[]{id.toString()},
+                null
+        )) {
+            if (cursor.getCount() == 0) {
+                return null;
+            }
+            cursor.moveToFirst();
+            return cursor.getBook();
+        }
+    }
+
+    private BookCursorWrapper queryBooks(String whereClause, String[] whereArgs, String orderBy) {
+        Cursor cursor = mDatabase.query(
+                BookTable.NAME,
+                null,
+                whereClause,
+                whereArgs,
+                null,
+                null,
+                orderBy
+        );
+        return new BookCursorWrapper(cursor);
+    }
+
+    private static ContentValues getContentValues(Book book) {
+        ContentValues values = new ContentValues();
+        values.put(BookTable.Cols.UUID, book.getId().toString());
+        values.put(BookTable.Cols.TITLE, book.getTitle());
+        values.put(BookTable.Cols.DATE, book.getDate().getTime());
+        values.put(BookTable.Cols.READED, book.isReaded() ? 1 : 0);
+
+        values.put(BookTable.Cols.TIME, book.getTime().getTime());
+
+        return values;
     }
 }

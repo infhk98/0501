@@ -56,13 +56,17 @@ public class TimePickerFragment extends DialogFragment {
                         int hour = mTimePicker.getHour();
                         int minute = mTimePicker.getMinute();
 
-                        Calendar cal = Calendar.getInstance();
-                        cal.set(Calendar.HOUR_OF_DAY, hour);
-                        cal.set(Calendar.MINUTE, minute);
-                        cal.set(Calendar.SECOND, 0);
-                        Date selectedTime = cal.getTime();
+                        Date originalDateTime = (Date) getArguments().getSerializable(ARG_TIME);
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.setTime(originalDateTime);
 
-                        sendResult(Activity.RESULT_OK, selectedTime);
+                        calendar.set(Calendar.HOUR_OF_DAY, hour);
+                        calendar.set(Calendar.MINUTE, minute);
+                        calendar.set(Calendar.SECOND, 0);
+                        calendar.set(Calendar.MILLISECOND, 0);
+
+                        Date newDateTime = calendar.getTime();
+                        sendResult(Activity.RESULT_OK, newDateTime);
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
