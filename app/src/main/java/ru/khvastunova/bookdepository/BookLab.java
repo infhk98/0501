@@ -55,7 +55,6 @@ public class BookLab {
 
     public List<Book> getBooks() {
         List<Book> books = new ArrayList<>();
-        // Сортировка: новые книги сверху (по дате убывание)
         BookCursorWrapper cursor = queryBooks(null, null, BookTable.Cols.DATE + " DESC");
         try {
             cursor.moveToFirst();

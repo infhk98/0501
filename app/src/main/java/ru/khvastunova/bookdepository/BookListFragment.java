@@ -63,6 +63,10 @@ public class BookListFragment extends Fragment {
             updateSubtitle();
             return true;
         }
+        else if (id == R.id.menu_item_share_list) {
+            shareBookList();
+            return true;
+        }
         else {
             return super.onOptionsItemSelected(item);
         }
@@ -183,5 +187,30 @@ public class BookListFragment extends Fragment {
         }
         AppCompatActivity activity = (AppCompatActivity) getActivity();
         activity.getSupportActionBar().setSubtitle(subtitle);
+    }
+
+    private void shareBookList() {
+        BookLab bookLab = BookLab.get(getActivity());
+        List<Book> books = bookLab.getBooks();
+
+        StringBuilder report = new StringBuilder();
+        report.append("Список книг BookDepository:\n\n");
+
+        for (int i = 0; i < books.size(); i++) {
+            Book book = books.get(i);
+            report.append((i + 1)).append(". ").append(book.getTitle());
+            report.append(book.isReaded() ? " ✓" : " ✗");
+            report.append("\n");
+        }
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_TEXT, report.toString());
+        intent.putExtra(Intent.EXTRA_SUBJECT, "Список книг");
+
+        if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
+            Intent chooserIntent = Intent.createChooser(intent, "Поделиться списком");
+            startActivity(chooserIntent);
+        }
     }
 }

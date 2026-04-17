@@ -2,6 +2,8 @@ package ru.khvastunova.bookdepository;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -17,6 +19,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -42,6 +45,8 @@ public class BookFragment extends Fragment {
     private CheckBox mReadedCheckBox;
     private Button mDateButton;
     private Button mTimeButton;
+    private Button mReportButton;
+    private Button mBrowserButton;
 
     public static BookFragment newInstance(UUID bookId) {
         Bundle args = new Bundle();
@@ -116,6 +121,43 @@ public class BookFragment extends Fragment {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 mBook.setReaded(isChecked);
+            }
+        });
+
+        mReportButton = v.findViewById(R.id.book_report);
+        mReportButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+
+                intent.putExtra(Intent.EXTRA_TEXT, getBookReport());
+                intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.book_report_subject));
+
+                Intent chooserIntent = Intent.createChooser(intent, getString(R.string.send_report));
+
+                PackageManager packageManager = getActivity().getPackageManager();
+                if (intent.resolveActivity(packageManager) != null) {
+                    startActivity(chooserIntent);
+                } else {
+                    Toast.makeText(getActivity(), "Нет приложений для отправки", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        mBrowserButton = v.findViewById(R.id.book_browser);
+        mBrowserButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String query = mBook.getTitle();
+                Uri webPage = Uri.parse("https://www.google.com/search?q=" + query);
+                Intent intent = new Intent(Intent.ACTION_VIEW, webPage);
+
+                if (intent.resolveActivity(getActivity().getPackageManager()) != null) {
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(getActivity(), "Нет браузера", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 
@@ -216,5 +258,14 @@ public class BookFragment extends Fragment {
             SimpleDateFormat sdf = new SimpleDateFormat("HH:mm", Locale.getDefault());
             mTimeButton.setText(sdf.format(mBook.getTime()));
         }
+    }
+
+    private String getBookReport() {
+        String readedString = mBook.isReaded() ?
+                getString(R.string.book_report_readed) :
+                getString(R.string.book_report_unreaded);
+
+        String dateString = android.text.format.DateFormat.getDateFormat(getActivity()).format(mBook.getDate());
+        return getString(R.string.book_report, mBook.getTitle(), dateString, readedString);
     }
 }
