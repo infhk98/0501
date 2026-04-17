@@ -4,7 +4,9 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
+import android.os.Environment;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -44,14 +46,7 @@ public class BookLab {
         );
     }
 
-    public void deleteBook(Book book) {
-        String uuidString = book.getId().toString();
-        mDatabase.delete(
-                BookTable.NAME,
-                BookTable.Cols.UUID + "=?",
-                new String[]{uuidString}
-        );
-    }
+
 
     public List<Book> getBooks() {
         List<Book> books = new ArrayList<>();
@@ -82,6 +77,24 @@ public class BookLab {
         }
     }
 
+    public File getPhotoFile(Book book) {
+        File externalFilesDir = mContext.getExternalFilesDir(
+                Environment.DIRECTORY_PICTURES);
+
+        if (externalFilesDir == null) {
+            return null;
+        }
+
+        return new File(externalFilesDir, book.getPhotoFilename());
+    }
+    public void deleteBook(Book book) {
+        String uuidString = book.getId().toString();
+        mDatabase.delete(
+                BookTable.NAME,
+                BookTable.Cols.UUID + "=?",
+                new String[]{uuidString}
+        );
+    }
     private BookCursorWrapper queryBooks(String whereClause, String[] whereArgs, String orderBy) {
         Cursor cursor = mDatabase.query(
                 BookTable.NAME,

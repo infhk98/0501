@@ -19,6 +19,11 @@ public class Book {
         mTime = new Date();
         mTitle = "";
     }
+
+    public String getPhotoFilename() {
+        return "IMG_" + getId().toString() + ".jpg";
+    }
+
     public UUID getId() {
         return mId;
     }

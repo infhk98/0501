@@ -6,27 +6,15 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Название книги:"
-        android:textSize="14sp"
-        android:textColor="@android:color/darker_gray"/>
-
-    <EditText
-        android:id="@+id/book_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Введите название книги"
-        android:textSize="18sp"
-        android:layout_marginBottom="16dp"/>
+    <include layout="@layout/view_camera_and_title"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Дата начала прочтения:"
         android:textSize="14sp"
-        android:textColor="@android:color/darker_gray"/>
+        android:textColor="@android:color/darker_gray"
+        android:layout_marginTop="16dp" />
 
     <Button
         android:id="@+id/book_date"
