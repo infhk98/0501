@@ -67,6 +67,11 @@ public class BookListFragment extends Fragment {
             shareBookList();
             return true;
         }
+        else if (id == R.id.menu_item_background_demo) {
+            Intent intent = new Intent(getActivity(), BackgroundDemoActivity.class);
+            startActivity(intent);
+            return true;
+        }
         else {
             return super.onOptionsItemSelected(item);
         }

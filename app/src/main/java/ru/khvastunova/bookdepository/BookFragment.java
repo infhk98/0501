@@ -132,7 +132,6 @@ public class BookFragment extends Fragment {
 
             captureImage.putExtra(MediaStore.EXTRA_OUTPUT, uri);
 
-            // Гранты для FileProvider
             List<ResolveInfo> cameraActivities = getActivity()
                     .getPackageManager()
                     .queryIntentActivities(captureImage, PackageManager.MATCH_DEFAULT_ONLY);
@@ -417,7 +416,6 @@ public class BookFragment extends Fragment {
         if (requestCode == REQUEST_READ_PERMISSION) {
             if (grantResults.length > 0 &&
                     grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Разрешение получено
                 Toast.makeText(getActivity(),
                         "Разрешение на чтение получено",
                         Toast.LENGTH_SHORT).show();
