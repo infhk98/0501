@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">NotificationDemo</string>
+
+    <string name="notification_channel_name">Демонстрационный канал</string>
+    <string name="notification_channel_description">Канал для демонстрации уведомлений</string>
+    <string name="notification_simple_title">Простое уведомление</string>
+    <string name="notification_simple_text">Это пример простого уведомления</string>
+</resources>
